@@ -1,15 +1,7 @@
-# Traditional Armenian Calendar: forensic audit, 27 October 2026
+# Implementation findings
 
-The provider was built and exercised independently on Linux x86-64 with GCC 13, GLib 2.80 and ICU 74.2 where applicable. Compilation, ABI integrity, model conformance and historical authority are separate findings.
+The [previous version](https://github.com/Infiltrator-Projects/Calendar-Armenian-Traditional/tree/7889fa0191c10ef31ca3ab2b63eb42daafc1d4f2) carried a mixed-language engine, adapters and GLib formatting. Its deployed module needed GLib and libc. The new calendar uses dedicated integer arithmetic and caller-owned output. Both released date ranges and the public interface are preserved.
 
-`make check` runs 84 baseline regression cases plus 116 independently sourced model fixtures. Calendar providers also check the failure-output contract. The broader audit used the counts and limits in [FORENSIC-AUDIT.json](../FORENSIC-AUDIT.json).
+Seven Armenian names had lost characters in each of ten source catalogues. The original runtime could still fall back to intact text. The new source, compiled names and PDF use the same spellings, including Hoṙi, Trē and Kʿałocʿ.
 
-## Accuracy boundaries and unresolved findings
-
-- Finite sampled checks establish only the stated model/ranges. They do not certify every historical region, all translations, every host ICU/CLDR release, or another operating system/architecture.
-
-## Provenance and reproducibility
-
-The original Common 1.19.78 source remains unchanged. Source-manifest hashes describe the initial extraction; subsequent corrections are recorded by Git and this audit. Original copy-comparison results are historical evidence of the extraction, not a claim that corrected code remains behavior-identical to Common.
-
-Relevant authorities: [calendrical](https://reingold.co/calendars.shtml), [convertdate](https://convertdate.readthedocs.io/), [ICU](https://unicode-org.github.io/icu/userguide/datetime/calendar/), [NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF), [USNO](https://aa.usno.navy.mil/faq/GAST), [NAOJ](https://eco.mtk.nao.ac.jp/koyomi/wiki/C7F6CCC02FCCEBCCC0A4C8C6FCCAEB.html), [BWC](https://bahai-library.com/pdf/uhj/uhj_bahai_dates_172-221.pdf), [HKO](https://www.hko.gov.hk/en/gts/time/conversion.htm), [KASI](https://astro.kasi.re.kr/life/pageView/5?search_year=2017&search_month=02&search_dp=1&search_check=G), [HijriDate](https://hijridate.readthedocs.io/en/stable/background.html), [Persian](https://github.com/unicode-org/icu/blob/main/icu4c/source/i18n/persncal.cpp).
+The [model](MODEL.md) states the supported mathematical interpretation. The [tests](VALIDATION.md) establish conformance in the exercised cases. No historical authority or live desktop integration claim follows from these checks. The [previous audit](https://github.com/Infiltrator-Projects/Calendar-Armenian-Traditional/blob/7889fa0191c10ef31ca3ab2b63eb42daafc1d4f2/docs/FORENSIC-AUDIT.md) remains in Git history.

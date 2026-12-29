@@ -1,61 +1,25 @@
 # Traditional Armenian Calendar
 
-**InfiltratorOS calendar resource** · **Stable ID:** `armenian-traditional` · **Module:** `Traditional Armenian Calendar.so`
+InfiltratorOS calendar provider `armenian-traditional` · 1.0.15 · C++20
 
-365-day wandering year anchored to 11 July 552 Julian, with twelve 30-day months, five epagomenal days and no leap day.
+The traditional Armenian year has twelve 30-day months followed by five days of Aweleacʿ. Every year lasts exactly 365 days. Its beginning moves gradually through the seasons.
 
-**Historical scope/accuracy:** Deliberately distinct from later Armenian calendar reforms.
+The provider converts an integer Julian day number into display fields and labels. It also locates a period start and moves by periods or years. Switching calendars leaves stored instants and event order unchanged.
 
-**Intended installation:** `/System/Resources/Calendars/Traditional Armenian Calendar.so` (case-sensitive)
+## Build and test
 
-The provider owns fields, localized formatting, period starts and navigation. Field extraction determines the supported date domain; every other operation must reject the same invalid input. Switching calendar presentation cannot rewrite canonical instants or event ordering.
+Use Linux, GNU Make, GCC with C++20 support, Bash and binutils. A Git checkout uses the pinned Common submodule for interface headers and test utilities. A prepared source snapshot includes those inputs for offline work. No GLib, ICU or gettext runtime is required.
 
-## Status
+```sh
+make -j2
+make check
+make sanitise
+make deb
+```
 
-**Independent source, native installation and releases.** This repository contains the implementation of `armenian-traditional`, the supporting code it needs, a one-provider `Makefile` and focused regression fixtures. The copy is based on Common 1.19.78 at `8d60662114e3`; the original Common source remains unchanged.
+The portable amd64 package contains exactly two files.
 
-Run `make` to produce `build/Traditional Armenian Calendar.so` and `make check` to run this provider's checks. Builds consume the pinned Common submodule and its shared native tooling. Independent releases now provide a portable amd64 Debian package, a small hardware-native network installer; GitHub supplies the automatic tag source ZIP. The original Common source is retained.
+- `/System/Resources/Calendars/Traditional Armenian Calendar.so`
+- `/System/Resources/Documentation/Calendar-Armenian-Traditional.pdf`
 
-See [source provenance and build details](SOURCE.md), [source manifest](SOURCE-MANIFEST.json) and [recorded validation](VALIDATION-RESULTS.json).
-
-## Documentation
-
-- [Model and evidence](docs/MODEL.md)
-- [Architecture and ownership](docs/ARCHITECTURE.md)
-- [Validation requirements](docs/VALIDATION.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Documentation index](docs/README.md)
-
-## Existing authoritative sources
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Independent forensic audit
-
-See [audit findings](docs/FORENSIC-AUDIT.md) for corrections, numerical-model limits and unresolved authority disagreements. A successful build is not a historical-accuracy certificate.
-
-## Release and installation
-
-Run `make release` to qualify and create exactly two uploaded assets in `dist/`: a portable amd64 `.deb` and a text-only `-native-installer.run`. Linux releases are built and installed by GitHub Actions before publication.
-
-Run the downloaded `.run --profile aggressive` as an ordinary user. It provisions missing build prerequisites, compiles for the local CPU with `-O3`, LTO and measured two-pass PGO, checks the final module, then installs a native Debian package through sudo. InfiltratorOS invokes `--profile aggressive --system-package-mode` from its serialized installation worker. `--build-only --output DIRECTORY` qualifies a native package without installing it.
-
-Each package owns only this provider and its passive documentation. Its `Replaces` declaration transfers this module from `infiltrator-calendar-resources` on existing machines; other modules and Common source remain intact. Native package versions use `+native1` so a same-version generic package does not replace a local optimized build. See [packaging details](docs/PACKAGING.md).
-
-Translations use the provider-owned gettext domain `infiltrator-calendar-armenian-traditional`. The package ships only its own messages in `/usr/share/locale/<language>/LC_MESSAGES/infiltrator-calendar-armenian-traditional.mo`; Common’s combined translation package is not required. The exact compiled catalogues are checked through the provider ABI before packaging.
-
-## Two-file installed documentation contract
-
-Installation places exactly the calendar's shared object and its illustrated
-public PDF guide under the native InfiltratorOS directories. Developer notes,
-source manifests, audits and build records remain in this repository or Debian
-control metadata. Provider-owned translations are compiled into the .so, not
-installed as separate locale catalogues. The PDF is generated deterministically
-from [public guide facts](docs/GUIDE.json) by
-[packaging/build_guide.py](packaging/build_guide.py).
-
-Native release installers fetch the exact provider Git commit and its pinned Common submodule, verify both identities, and build locally. No source or binary payload is embedded in the RUN; GitHub provides its automatic source archive separately.
+The illustrated [reading guide](docs/GUIDE.pdf) gives examples. See the [date model](docs/MODEL.md), [implementation](docs/ARCHITECTURE.md), [validation](docs/VALIDATION.md), [packaging](docs/PACKAGING.md) and [source record](SOURCE.md).

@@ -1,29 +1,24 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Extracted only from this provider's private source.
-#, c-format
-msgid "%d %s %lld %s"
+msgid ""
 msgstr ""
-
-#, c-format
-msgid "%d %s %lld"
-msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Nawasard"
 msgstr ""
 
-msgid "Hoi"
+msgid "Hoṙi"
 msgstr ""
 
 msgid "Sahmi"
 msgstr ""
 
-msgid "Tr"
+msgid "Trē"
 msgstr ""
 
-msgid "Kaoc"
+msgid "Kʿałocʿ"
 msgstr ""
 
-msgid "Arac"
+msgid "Aracʿ"
 msgstr ""
 
 msgid "Mehekan"
@@ -38,11 +33,11 @@ msgstr ""
 msgid "Mareri"
 msgstr ""
 
-msgid "Margac"
+msgid "Margacʿ"
 msgstr ""
 
-msgid "Hrotic"
+msgid "Hroticʿ"
 msgstr ""
 
-msgid "Aweleac"
+msgid "Aweleacʿ"
 msgstr ""
