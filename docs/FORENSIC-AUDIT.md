@@ -1,3 +1,5 @@
+> Historical record from an earlier revision. Its test paths, dependencies and results belong to that revision. See the [current reference and test scope](reference/COVERAGE.md).
+
 # Implementation findings
 
 The [previous version](https://github.com/Infiltrator-Projects/Calendar-Armenian-Traditional/tree/7889fa0191c10ef31ca3ab2b63eb42daafc1d4f2) carried a mixed-language engine, adapters and GLib formatting. Its deployed module needed GLib and libc. The new calendar uses dedicated integer arithmetic and caller-owned output. Both released date ranges and the public interface are preserved.

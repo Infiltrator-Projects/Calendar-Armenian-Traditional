@@ -1,25 +1,27 @@
 # Traditional Armenian Calendar
 
-InfiltratorOS calendar provider `armenian-traditional` · 1.0.15 · C++20
+The traditional Armenian era is anchored at Julian 11 July 552. Its first month is Nawasard. Aweleacʿ collects the additional days after Hroticʿ. The familiar month names can also occur in systems with later reforms, so identify the intended era and intercalation practice before interpreting a record.
 
-The traditional Armenian year has twelve 30-day months followed by five days of Aweleacʿ. Every year lasts exactly 365 days. Its beginning moves gradually through the seasons.
+The InfiltratorOS calendar resource `armenian-traditional` implements the [Traditional Armenian Calendar reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
 
-The provider converts an integer Julian day number into display fields and labels. It also locates a period start and moves by periods or years. Switching calendars leaves stored instants and event order unchanged.
+- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
+- [Feature and evidence register](docs/reference/COVERAGE.md)
+- [Illustrated reading guide](docs/GUIDE.pdf)
+- [Source history](SOURCE.md)
 
-## Build and test
+## Build and verify
 
-Use Linux, GNU Make, GCC with C++20 support, Bash and binutils. A Git checkout uses the pinned Common submodule for interface headers and test utilities. A prepared source snapshot includes those inputs for offline work. No GLib, ICU or gettext runtime is required.
+Use a native GNU/Linux C++20 toolchain with Make, Bash and binutils. The public declarations are included. No Common source checkout or third-party development library is required for a normal build or test.
 
 ```sh
 make -j2
 make check
+make audit-authorities
 make sanitise
-make deb
 ```
 
-The portable amd64 package contains exactly two files.
+The portable resource is `build/Traditional Armenian Calendar.so`. Use `make deb` in a clean Git checkout for the portable Debian package or `make native-deb` for profile-guided compilation. The existing release workflow retains its source and Common revision identities.
 
-- `/System/Resources/Calendars/Traditional Armenian Calendar.so`
-- `/System/Resources/Documentation/Calendar-Armenian-Traditional.pdf`
+## Model boundary
 
-The illustrated [reading guide](docs/GUIDE.pdf) gives examples. See the [date model](docs/MODEL.md), [implementation](docs/ARCHITECTURE.md), [validation](docs/VALIDATION.md), [packaging](docs/PACKAGING.md) and [source record](SOURCE.md).
+No fixed-season reform is introduced. The mathematical continuation uses zero and negative years. The signed day range is asymmetric because the epoch must be subtracted without overflow.
