@@ -23,3 +23,7 @@ The portable resource is `build/Traditional Armenian Calendar.so`. Use `make deb
 ## Model boundary
 
 No fixed-season reform is introduced. The mathematical continuation uses zero and negative years. The signed day range is asymmetric because the epoch must be subtracted without overflow.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Calendars/Traditional Armenian.so` and `/System/Resources/Manuals/Calendars/Traditional Armenian.pdf`. The package identifier remains `calendar-armenian-traditional`.
