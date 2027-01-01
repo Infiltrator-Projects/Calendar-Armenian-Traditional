@@ -2,9 +2,9 @@
 
 The traditional Armenian era is anchored at Julian 11 July 552. Its first month is Nawasard. Aweleacʿ collects the additional days after Hroticʿ. The familiar month names can also occur in systems with later reforms, so identify the intended era and intercalation practice before interpreting a record.
 
-The InfiltratorOS calendar resource `armenian-traditional` implements the rules in the [Traditional Armenian Calendar manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
+The InfiltratorOS calendar resource `armenian-traditional` implements the rules in the [Traditional Armenian Calendar manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure and tests.
 
-- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
+- [History, cultural use and regional variants](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=14) from page 14
 - [Source history](SOURCE.md)
 
 ## Build and verify
